@@ -2,9 +2,9 @@
 
 ## 1. 模块作用
 
-`BevyBridge` 是对接 `bevy_robomaster_simulator` 仿真器的标准 XRobot 1.0.1 模块。构造后会在后台线程自动连接仿真器共享内存，按仿真时间戳同步读取彩色图像、云台姿态和裁判状态，并在指定的 LibXR 话题域下发布；同时订阅云台控制话题，校验数值有限性后转发回仿真器。本仓库内的 `TalosIpc.hpp` 不依赖 LibXR 或 Eigen，也可以单独被直连程序包含使用。
+`BevyBridge` 是对接 `bevy_robomaster_simulator` 仿真器的 XRobot 模块。构造后会在后台线程自动连接仿真器共享内存，按仿真时间戳同步读取彩色图像、云台姿态和裁判状态，并在指定的 LibXR 话题域下发布；同时订阅云台控制话题，校验数值有限性后转发回仿真器。本仓库内的 `TalosIpc.hpp` 不依赖 LibXR 或 Eigen，也可以单独被直连程序包含使用。
 
-`BevyBridge` is an XRobot 1.0.1 module that bridges `bevy_robomaster_simulator` over shared memory. Once constructed, a background reader thread connects to the simulator, reads synchronized RGB8 images, gimbal poses and referee states, publishes them as LibXR topics under the configured domain, and forwards finite gimbal commands back to the simulator. `TalosIpc.hpp` has zero LibXR/Eigen dependencies and can also be included standalone by direct-connection programs.
+`BevyBridge` is an XRobot module that bridges `bevy_robomaster_simulator` over shared memory. Once constructed, a background reader thread connects to the simulator, reads synchronized RGB8 images, gimbal poses and referee states, publishes them as LibXR topics under the configured domain, and forwards finite gimbal commands back to the simulator. `TalosIpc.hpp` has zero LibXR/Eigen dependencies and can also be included standalone by direct-connection programs.
 
 所有共享内存数据、话题数据与坐标约定统一使用右手坐标系：**原点在相机位置，x 轴向前、y 轴向左、z 轴向上**。云台 `yaw_deg` 向左转（俯视逆时针）为正，`pitch_deg` 水平为 0、抬头为负、低头为正。
 

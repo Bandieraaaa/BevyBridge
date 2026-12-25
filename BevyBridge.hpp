@@ -27,7 +27,7 @@ depends: []
 #include "transform.hpp"
 
 /**
- * @brief XRobot 1.0.1 Bevy 仿真器桥接模块，仅依赖公开的 LibXR / Eigen 与本仓库的 TalosIpc.hpp。
+ * @brief Bevy 仿真器桥接模块，仅依赖公开的 LibXR / Eigen 与本仓库的 TalosIpc.hpp。
  *
  * 启动后自动连接 Bevy 仿真器共享内存，在配置的 domain（默认 `bevy`）下发布：
  * - `gimbal_quat`   (`LibXR::Quaternion<float>`, x 前、y 左、z 上)
