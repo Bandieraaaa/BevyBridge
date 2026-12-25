@@ -50,7 +50,7 @@ explicit BevyBridge(
 - `BevyBridge::CameraCalibration`
 - `BevyBridge::CameraFrame`
 - `BevyBridge::CameraFramePtr`（`const CameraFrame*`）
-- `BevyBridge::ImuSample`
+- `BevyBridge::ImuData`
 - `BevyBridge::GimbalCommand`
 - `BevyBridge::RefereeState`
 - `BevyBridge::ImuVector`（`Eigen::Matrix<float, 3, 1>`）
@@ -60,15 +60,15 @@ explicit BevyBridge(
 
 所有话题均位于 `param.domain`（默认 `bevy`）下：
 
-| Topic（默认名） | Direction（模块视角） | Type | Meaning |
-| --- | --- | --- | --- |
-| `quat_topic`（`gimbal_quat`） | Publish | `LibXR::Quaternion<float>` | 云台姿态四元数（x 前、y 左、z 上） |
-| `gyro_topic`（`gimbal_gyro`） | Publish | `Eigen::Matrix<float, 3, 1>` | 云台机体角速度（rad/s） |
-| `accl_topic`（`gimbal_accl`） | Publish | `Eigen::Matrix<float, 3, 1>` | 机体坐标系下的重力加速度（m/s²） |
-| `imu_topic`（`imu`） | Publish | `BevyBridge::ImuSample` | 打包的帧序号、纳秒时间戳、姿态、角速度和加速度 |
-| `camera_topic`（`camera_frame`） | Publish | `BevyBridge::CameraFramePtr` | RGB8 彩色图像 + 内参 + 纳秒时间戳（4 槽环形缓冲，保证在对应惯导之后发布） |
-| `referee_topic`（`referee`） | Publish | `BevyBridge::RefereeState` | 弹速、当前热量、热量上限、冷却速率、能否开火、发弹数和默认目标信息 |
-| `cmd_topic`（`gimbal_cmd`） | Subscribe | `BevyBridge::GimbalCommand` | 云台目标角、目标距离（`-1` 为无目标）、开火请求和可选角速度前馈 |
+| Topic（默认名）                  | Direction（模块视角） | Type                         | Meaning                                                                   |
+| -------------------------------- | --------------------- | ---------------------------- | ------------------------------------------------------------------------- |
+| `quat_topic`（`gimbal_quat`）    | Publish               | `LibXR::Quaternion<float>`   | 云台姿态四元数（x 前、y 左、z 上）                                        |
+| `gyro_topic`（`gimbal_gyro`）    | Publish               | `Eigen::Matrix<float, 3, 1>` | 云台机体角速度（rad/s）                                                   |
+| `accl_topic`（`gimbal_accl`）    | Publish               | `Eigen::Matrix<float, 3, 1>` | 机体坐标系下的重力加速度（m/s²）                                          |
+| `imu_topic`（`imu`）             | Publish               | `BevyBridge::ImuData`        | 打包的帧序号、纳秒时间戳、姿态、角速度和加速度                            |
+| `camera_topic`（`camera_frame`） | Publish               | `BevyBridge::CameraFramePtr` | RGB8 彩色图像 + 内参 + 纳秒时间戳（4 槽环形缓冲，保证在对应惯导之后发布） |
+| `referee_topic`（`referee`）     | Publish               | `BevyBridge::RefereeState`   | 弹速、当前热量、热量上限、冷却速率、能否开火、发弹数和默认目标信息        |
+| `cmd_topic`（`gimbal_cmd`）      | Subscribe             | `BevyBridge::GimbalCommand`  | 云台目标角、目标距离（`-1` 为无目标）、开火请求和可选角速度前馈           |
 
 ## 4. 配置示例
 

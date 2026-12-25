@@ -33,7 +33,7 @@ depends: []
  * - `gimbal_quat`   (`LibXR::Quaternion<float>`, x 前、y 左、z 上)
  * - `gimbal_gyro`   (`Eigen::Matrix<float, 3, 1>`, rad/s)
  * - `gimbal_accl`   (`Eigen::Matrix<float, 3, 1>`, m/s^2)
- * - `imu`           (`BevyBridge::ImuSample`)
+ * - `imu`           (`BevyBridge::ImuData`)
  * - `camera_frame`  (`BevyBridge::CameraFramePtr`, RGB8)
  * - `referee`       (`BevyBridge::RefereeState`)
  * 并订阅：
@@ -45,7 +45,7 @@ class BevyBridge
   using CameraCalibration = BevySim::CameraCalibration;
   using CameraFrame = BevySim::CameraFrame;
   using CameraFramePtr = BevySim::CameraFramePtr;
-  using ImuSample = BevySim::ImuSample;
+  using ImuData = BevySim::ImuData;
   using GimbalCommand = BevySim::GimbalCommand;
   using RefereeState = BevySim::RefereeState;
   using ImuVector = Eigen::Matrix<float, 3, 1>;
@@ -66,25 +66,26 @@ class BevyBridge
     uint32_t referee_period_ms;
   };
 
-  explicit BevyBridge(
-      const Param& param = {
-          .meta_path = "/tmp/talos_ipc_meta",
-          .image_pool_path = "/tmp/talos_ipc_image_pool",
-          .domain = "bevy",
-          .quat_topic = "gimbal_quat",
-          .gyro_topic = "gimbal_gyro",
-          .accl_topic = "gimbal_accl",
-          .imu_topic = "imu",
-          .camera_topic = "camera_frame",
-          .referee_topic = "referee",
-          .cmd_topic = "gimbal_cmd",
-          .referee_period_ms = 50,
-      })
+  explicit BevyBridge(const Param& param =
+                          {
+                              .meta_path = "/tmp/talos_ipc_meta",
+                              .image_pool_path = "/tmp/talos_ipc_image_pool",
+                              .domain = "bevy",
+                              .quat_topic = "gimbal_quat",
+                              .gyro_topic = "gimbal_gyro",
+                              .accl_topic = "gimbal_accl",
+                              .imu_topic = "imu",
+                              .camera_topic = "camera_frame",
+                              .referee_topic = "referee",
+                              .cmd_topic = "gimbal_cmd",
+                              .referee_period_ms = 50,
+                          })
       : meta_path_(SafeStr(param.meta_path, TalosIpc::SHM_PATH_META)),
         image_pool_path_(SafeStr(param.image_pool_path, TalosIpc::SHM_PATH_IMAGE_POOL)),
-        referee_period_ns_(
-            static_cast<uint64_t>(param.referee_period_ms > 0 ? param.referee_period_ms : 50U) *
-            1'000'000ULL),
+        referee_period_ns_(static_cast<uint64_t>(param.referee_period_ms > 0
+                                                     ? param.referee_period_ms
+                                                     : 50U) *
+                           1'000'000ULL),
         shm_(std::make_shared<TalosIpc::TalosShmClient>(meta_path_, image_pool_path_)),
         domain_(SafeStr(param.domain, "bevy")),
         quat_topic_(LibXR::Topic::CreateTopic<ImuQuaternion>(
@@ -93,8 +94,8 @@ class BevyBridge
             SafeStr(param.gyro_topic, "gimbal_gyro"), &domain_, true)),
         accl_topic_(LibXR::Topic::CreateTopic<ImuVector>(
             SafeStr(param.accl_topic, "gimbal_accl"), &domain_, true)),
-        imu_topic_(LibXR::Topic::CreateTopic<ImuSample>(SafeStr(param.imu_topic, "imu"),
-                                                        &domain_, true)),
+        imu_topic_(LibXR::Topic::CreateTopic<ImuData>(SafeStr(param.imu_topic, "imu"),
+                                                      &domain_, true)),
         camera_topic_(LibXR::Topic::CreateTopic<CameraFramePtr>(
             SafeStr(param.camera_topic, "camera_frame"), &domain_, true)),
         referee_topic_(LibXR::Topic::CreateTopic<RefereeState>(
@@ -361,7 +362,8 @@ class BevyBridge
         ReadCameraCalibration(cal);
       }
 
-      const auto& gimbal_pose = poses[static_cast<std::size_t>(TalosIpc::PoseIndex::Gimbal)];
+      const auto& gimbal_pose =
+          poses[static_cast<std::size_t>(TalosIpc::PoseIndex::Gimbal)];
       const uint64_t imu_ns =
           gimbal_pose.timestamp_ns != 0 ? gimbal_pose.timestamp_ns : img.timestamp_ns;
       ImuQuaternion quat = NormalizeQuat(gimbal_pose.quaternion);
@@ -375,7 +377,7 @@ class BevyBridge
       prev_imu_ns = imu_ns;
       have_prev_quat = true;
 
-      ImuSample imu{};
+      ImuData imu{};
       imu.frame_seq = img.seq;
       imu.timestamp_ns = imu_ns;
       imu.quat_wxyz[0] = quat.w();

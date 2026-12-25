@@ -6,7 +6,7 @@
 namespace BevySim
 {
 
-// 相机内参（与仿真器 config.toml 一致，无畸变）。
+// 相机内参（与仿真器一致，无畸变）。
 struct CameraCalibration
 {
   uint32_t width{1440};
@@ -32,7 +32,7 @@ struct CameraFrame
 using CameraFramePtr = const CameraFrame*;
 
 // 同步的云台惯导数据（坐标系：x 前、y 左、z 上）。
-struct ImuSample
+struct ImuData
 {
   uint64_t frame_seq{0};
   uint64_t timestamp_ns{0};
@@ -41,7 +41,8 @@ struct ImuSample
   float accl_mps2[3]{0.0f, 0.0f, 9.81f};
 };
 
-// 云台控制与开火指令（坐标系：x 前、y 左、z 上；yaw 左转为正，pitch 抬头为负、低头为正）。
+// 云台控制与开火指令
+// （坐标系：x 前、y 左、z 上；yaw 左转为正，pitch 抬头为负、低头为正）。
 struct GimbalCommand
 {
   float yaw_deg{0.0f};
