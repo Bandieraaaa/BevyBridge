@@ -109,7 +109,7 @@ void TestTripleBufferAndHandshake()
   cmd.timestamp_ns = 123;
   cmd.yaw_deg = 12.5f;
   cmd.pitch_deg = -4.25f;
-  cmd.distance_m = 3.0f;
+  cmd.tracking = 1U;
   cmd.fire_advice = 1U;
   cmd.yaw_vel_radps = 1.75f;
   cmd.pitch_vel_radps = -0.625f;
@@ -119,7 +119,8 @@ void TestTripleBufferAndHandshake()
   TalosIpc::GimbalCmd got{};
   Check(TalosIpc::TripleBufferConsume(meta->gimbal_cmd, got), "consume gimbal cmd");
   Check(std::abs(got.yaw_deg - 12.5f) < 1e-5f && std::abs(got.pitch_deg + 4.25f) < 1e-5f &&
-            got.fire_advice == 1U && std::abs(got.yaw_vel_radps - 1.75f) < 1e-5f &&
+            got.tracking == 1U && got.fire_advice == 1U &&
+            std::abs(got.yaw_vel_radps - 1.75f) < 1e-5f &&
             std::abs(got.pitch_vel_radps + 0.625f) < 1e-5f,
         "gimbal cmd roundtrip values");
   Check(client.IsGimbalCmdConsumed(), "cmd marked consumed");

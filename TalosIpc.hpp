@@ -27,7 +27,7 @@ inline constexpr std::size_t IMAGE_SIZE =
 inline constexpr std::size_t IMAGE_POOL_SIZE = IMAGE_SIZE * 3;
 
 inline constexpr uint32_t SHM_MAGIC = 0x54414C05U;
-inline constexpr uint32_t SHM_VERSION = 2U;
+inline constexpr uint32_t SHM_VERSION = 3U;
 
 inline constexpr const char* SHM_PATH_META = "/tmp/talos_ipc_meta";
 inline constexpr const char* SHM_PATH_IMAGE_POOL = "/tmp/talos_ipc_image_pool";
@@ -74,13 +74,15 @@ struct alignas(32) GimbalCmd
   uint64_t timestamp_ns{0};
   float yaw_deg{0.0f};
   float pitch_deg{0.0f};
-  float distance_m{0.0f};
-  uint8_t fire_advice{0};
-  uint8_t _pad0[3]{};
+  uint8_t tracking{0};     // 1 表示目标有效、驱动云台；0 表示无目标、停止跟踪
+  uint8_t fire_advice{0};  // 1 请求开火，0 保持停火
+  uint8_t _pad0[6]{};
   float yaw_vel_radps{0.0f};
   float pitch_vel_radps{0.0f};
 };
 static_assert(sizeof(GimbalCmd) == 32);
+static_assert(offsetof(GimbalCmd, tracking) == 16);
+static_assert(offsetof(GimbalCmd, fire_advice) == 17);
 static_assert(offsetof(GimbalCmd, yaw_vel_radps) == 24);
 static_assert(offsetof(GimbalCmd, pitch_vel_radps) == 28);
 

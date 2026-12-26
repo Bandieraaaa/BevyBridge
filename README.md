@@ -66,7 +66,7 @@ explicit BevyBridge(
 | `gyro_topic`（`gimbal_gyro`）    | Publish               | `Eigen::Matrix<float, 3, 1>` | 云台机体角速度（rad/s）                                                   |
 | `accl_topic`（`gimbal_accl`）    | Publish               | `Eigen::Matrix<float, 3, 1>` | 机体坐标系下的重力加速度（m/s²）                                          |
 | `imu_topic`（`imu`）             | Publish               | `BevyBridge::ImuData`        | 打包的帧序号、纳秒时间戳、姿态、角速度和加速度                            |
-| `camera_topic`（`camera_frame`） | Publish               | `BevyBridge::CameraFramePtr` | RGB8 彩色图像 + 内参 + 纳秒时间戳（4 槽环形缓冲，保证在对应惯导之后发布） |
+| `camera_topic`（`camera_frame`） | Publish               | `BevyBridge::CameraFramePtr` | RGB8 彩色图像 + 内参 + 纳秒时间戳                                  |
 | `referee_topic`（`referee`）     | Publish               | `BevyBridge::RefereeState`   | 弹速、当前热量、热量上限、冷却速率、能否开火、发弹数和默认目标信息        |
 | `cmd_topic`（`gimbal_cmd`）      | Subscribe             | `BevyBridge::GimbalCommand`  | 云台目标角、目标有效标志（`tracking`）、开火请求和可选角速度前馈          |
 

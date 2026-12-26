@@ -147,7 +147,7 @@ class BevyBridge
     wire.timestamp_ns = TalosIpc::SystemNowNs();
     wire.yaw_deg = cmd.yaw_deg;
     wire.pitch_deg = cmd.pitch_deg;
-    wire.distance_m = cmd.tracking ? 1.0f : -1.0f;
+    wire.tracking = cmd.tracking ? 1U : 0U;
     wire.fire_advice = (cmd.tracking && cmd.fire_advice != 0U) ? 1U : 0U;
     wire.yaw_vel_radps = cmd.yaw_vel_radps;
     wire.pitch_vel_radps = cmd.pitch_vel_radps;
