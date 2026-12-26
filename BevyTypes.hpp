@@ -47,7 +47,7 @@ struct GimbalCommand
 {
   float yaw_deg{0.0f};
   float pitch_deg{0.0f};
-  float distance_m{-1.0f};  // > 0 表示目标有效，-1.0 表示无目标
+  bool tracking{false};     // true 表示目标有效、驱动云台；false 表示无目标、停止跟踪
   uint8_t fire_advice{0};   // 1 请求开火，0 保持停火
   float yaw_vel_radps{0.0f};
   float pitch_vel_radps{0.0f};

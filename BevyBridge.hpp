@@ -136,8 +136,7 @@ class BevyBridge
   bool PublishGimbalCommand(const GimbalCommand& cmd)
   {
     if (!std::isfinite(cmd.yaw_deg) || !std::isfinite(cmd.pitch_deg) ||
-        !std::isfinite(cmd.distance_m) || !std::isfinite(cmd.yaw_vel_radps) ||
-        !std::isfinite(cmd.pitch_vel_radps))
+        !std::isfinite(cmd.yaw_vel_radps) || !std::isfinite(cmd.pitch_vel_radps))
     {
       nonfinite_count_.fetch_add(1, std::memory_order_relaxed);
       XR_LOG_WARN("BevyBridge ignored non-finite GimbalCommand");
@@ -148,8 +147,8 @@ class BevyBridge
     wire.timestamp_ns = TalosIpc::SystemNowNs();
     wire.yaw_deg = cmd.yaw_deg;
     wire.pitch_deg = cmd.pitch_deg;
-    wire.distance_m = cmd.distance_m;
-    wire.fire_advice = cmd.fire_advice != 0U ? 1U : 0U;
+    wire.distance_m = cmd.tracking ? 1.0f : -1.0f;
+    wire.fire_advice = (cmd.tracking && cmd.fire_advice != 0U) ? 1U : 0U;
     wire.yaw_vel_radps = cmd.yaw_vel_radps;
     wire.pitch_vel_radps = cmd.pitch_vel_radps;
     const bool ok = shm_->PublishGimbalCmd(wire);
